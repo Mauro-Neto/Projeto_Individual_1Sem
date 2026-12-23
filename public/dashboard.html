@@ -1,578 +1,110 @@
-<!DOCTYPE html>
-<html lang="en">
-
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="css/navbar.css">
-    <link rel="stylesheet" href="css/selecionado.css">
-    <link rel="stylesheet" href="css/dashboard.css">
-    <title>Document</title>
-    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-</head>
-
-<body>
-    <div class="header">
-        <div class="navbar">
-            <a href="../index.html">
-                <div id="but_inicio"></div>
-            </a>
-            <div class="op_nav">
-                <a href="quiz.html" class="op_nav_txt">Quiz</a>
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Dashboard | League of Legends</title>
+    <link rel="icon" type="image/svg+xml" href="assets/icon/hextech.svg" />
+    <link rel="stylesheet" href="css/design-system.css" />
+    <link rel="stylesheet" href="css/dashboard.css" />
+    <script defer src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script defer src="js/interface.js"></script>
+    <script defer src="js/dashboard.js"></script>
+  </head>
+  <body data-page="dashboard">
+    <header></header>
+    <main id="principal">
+      <div class="dashboard" hidden>
+        <h1>Dashboard</h1>
+        <dl>
+          <div>
+            <dt>Total de Invocadores</dt>
+            <dd id="TotalInvocador">…</dd>
+          </div>
+          <div>
+            <dt>Total de Times</dt>
+            <dd id="TotalTime">…</dd>
+          </div>
+          <div>
+            <dt>Média Quiz</dt>
+            <dd id="MediaQuiz">…</dd>
+          </div>
+          <div>
+            <dt>Time Favorito</dt>
+            <dd id="TimeFavorito">…</dd>
+          </div>
+        </dl>
+        <div class="graficos">
+          <section id="TitulosRegiao">
+            <h2>Títulos por Região</h2>
+            <div class="grafico">
+              <canvas role="img" aria-label="Títulos por Região"></canvas>
             </div>
-            <div class="op_nav">
-                <a href="cadastro.html" class="op_nav_txt">Cadastro</a>
+            <p role="status">Carregando…</p>
+          </section>
+          <section id="TitulosTime">
+            <h2>Títulos Top 5 Times</h2>
+            <div class="grafico">
+              <canvas role="img" aria-label="Títulos Top 5 Times"></canvas>
             </div>
-            <div class="op_nav">
-                <a href="login.html" class="op_nav_txt">Login</a>
+            <p role="status">Carregando…</p>
+          </section>
+          <section id="TimesFavoritos">
+            <h2>Times Favoritos</h2>
+            <div class="grafico">
+              <canvas role="img" aria-label="Times Favoritos"></canvas>
             </div>
-            <div class="op_nav selecionado">
-                <div id="img_sel"></div>
-                <a href="dashboard.html" class="op_nav_txt">Dashboard</a>
+            <p role="status">Carregando…</p>
+          </section>
+          <section id="Pontuacoes">
+            <h2>Pontuações Quiz</h2>
+            <div class="grafico">
+              <canvas role="img" aria-label="Pontuações Quiz"></canvas>
             </div>
-            <div class="perfil">
-                <img id="icon_perfil" src="assets/img/icon_vazio.jpg">
-                <div class="info_perfil">
-                    <span class="perfil_txt" id="invocador_nick">Invocador</span>
-                </div>
+            <p role="status">Carregando…</p>
+          </section>
+        </div>
+        <div class="tabelas">
+          <section id="ListarInvocadores">
+            <h2>Top 10 Invocadores</h2>
+            <div
+              class="rolagem"
+              tabindex="0"
+              role="region"
+              aria-label="Top 10 Invocadores"
+            >
+              <table>
+                <thead>
+                  <tr>
+                    <th scope="col">#</th>
+                    <th scope="col">Nick</th>
+                    <th scope="col">Pontos</th>
+                  </tr>
+                </thead>
+                <tbody></tbody>
+              </table>
             </div>
+            <p role="status">Carregando…</p>
+          </section>
+          <section id="ListarTimes">
+            <h2>Times</h2>
+            <div class="rolagem" tabindex="0" role="region" aria-label="Times">
+              <table>
+                <thead>
+                  <tr>
+                    <th scope="col">Time</th>
+                    <th scope="col">Região</th>
+                    <th scope="col">Títulos nacionais</th>
+                    <th scope="col">Títulos internacionais</th>
+                  </tr>
+                </thead>
+                <tbody></tbody>
+              </table>
+            </div>
+            <p role="status">Carregando…</p>
+          </section>
         </div>
-    </div>
-    <div id="cont_logado">
-    <div class="KPIs">
-        <div class="kpi">
-            <span class="txt_kpi" id="total_invocador">Total de Invocadores<br>15</span>
-        </div>
-        <div class="kpi">
-            <span class="txt_kpi" id="total_times">Total de Times<br>15</span>
-        </div>
-        <div class="kpi">
-            <span class="txt_kpi" id="media_quiz">Média Quiz<br>75</span>
-        </div>
-        <div class="kpi">
-            <span class="txt_kpi" id="time_favorito">Time Favorito<br>Loud</span>
-        </div>
-    </div>
-    <div class="graficos">
-        <div class="chart-container">
-            <span class="titulo_grafico">Títulos por Região</span>
-            <canvas id="regiao"></canvas>
-        </div>
-        <div class="chart-container">
-            <span class="titulo_grafico">Títulos Top5 Times</span>
-            <canvas id="time"></canvas>
-        </div>
-        <div class="chart-container">
-            <span class="titulo_grafico">Times Favoritos</span>
-            <canvas id="time_fav"></canvas>
-        </div>
-        <div class="chart-container">
-            <span class="titulo_grafico">Pontuações Quiz</span>
-            <canvas id="quiz"></canvas>
-        </div>
-    </div>
-    <div class="tabelas">
-        <div class="tabela invocadores">
-            <span class="titulo">Top 10 Invocadores</span>
-            <span id="lista_invocadores" class="lista"></span>
-        </div>
-        <div class="tabela times">
-            <span class="titulo">Times</span><br>
-            <span id="lista_times" class="lista"></span>
-        </div>
-    </div>
-    </div>
-    <div id="cont_deslogado">
-        <span id="msg_login">Efetue o Login para usufruir desse conteúdo</span>
-    </div>
-</body>
-
+      </div>
+    </main>
+  </body>
 </html>
-<script>
-     if(sessionStorage.NICK_USUARIO != undefined){
-        cont_deslogado.style.display = 'none';
-        invocador_nick.innerHTML = sessionStorage.NICK_USUARIO;
-        icon_perfil.src = "assets/img/suco-pera.webp"
-    }else{
-        cont_logado.style.display = 'none';
-    }
-
-    window.onload = obterDadosGrafico(),buscarTotalInvocador(),buscarTotalTime(),buscarMediaQuiz(),buscarTimeFavorito(),listarTimes(),listarInvocadores();
-
-function buscarTotalInvocador() {
-    fetch("/medidas/TotalInvocador", {
-      method: "GET",
-    })
-      .then(function (resposta) {
-        resposta.json().then(function (total){
-            total_invocador.innerHTML = `Total de Invocadores<br>${total[0].TotalInvocador}`;
-        })
-      })
-      .catch(function (resposta) {
-        console.log(`#ERRO: ${resposta}`);
-      });
-  }
-
-  function buscarTotalTime() {
-    fetch("/medidas/TotalTime", {
-      method: "GET",
-    })
-      .then(function (resposta) {
-        resposta.json().then(function (total){
-            total_times.innerHTML = `Total de Times<br>${total[0].TotalTime}`;
-        })
-      })
-      .catch(function (resposta) {
-        console.log(`#ERRO: ${resposta}`);
-      });
-  }
-
-   function buscarMediaQuiz() {
-    fetch("/medidas/MediaQuiz", {
-      method: "GET",
-    })
-      .then(function (resposta) {
-        resposta.json().then(function (media){
-            media_quiz.innerHTML = `Média Quiz<br>${media[0].MediaQuiz}`;
-        })
-      })
-      .catch(function (resposta) {
-        console.log(`#ERRO: ${resposta}`);
-      });
-  }
-
-  function buscarTimeFavorito() {
-    fetch("/medidas/TimeFavorito", {
-      method: "GET",
-    })
-      .then(function (resposta) {
-        resposta.json().then(function (time){
-            time_favorito.innerHTML = `Time Favorito<br>${time[0].nome}`;
-        })
-      })
-      .catch(function (resposta) {
-        console.log(`#ERRO: ${resposta}`);
-      });
-  }
-  
-function listarTimes() {
-    fetch("/medidas/ListarTimes", {
-      method: "GET",
-    })
-      .then(function (resposta) {
-        resposta.json().then(function (time){
-            for(let i = 0; i < time.length; i++){
-                lista_times.innerHTML += `Time: ${time[i].nome} | Liga: ${time[i].regiao} | 
-                Títulos Nacionais: ${time[i].titulosNacionais} | Títulos Internacionais: ${time[i].titulosInternacionais}<br><br>`;
-            }
-        })
-      })
-      .catch(function (resposta) {
-        console.log(`#ERRO: ${resposta}`);
-      });
-  }
-
-  function listarInvocadores() {
-    fetch("/medidas/ListarInvocadores", {
-      method: "GET",
-    })
-      .then(function (resposta) {
-        resposta.json().then(function (invocador){
-            for(let i = 0; i < invocador.length; i++){
-                lista_invocadores.innerHTML += `Nick: ${invocador[i].nick} | Pontuação: ${invocador[i].pontuacao} | Ranking: ${i+1}º<br><br>`;
-            }
-        })
-      })
-      .catch(function (resposta) {
-        console.log(`#ERRO: ${resposta}`);
-      });
-  }
-
-    function obterDadosGrafico(){
-        obterDadosGraficoTitulosRegiao();
-        obterDadosGraficoTitulosTime();
-        obterDadosGraficoTimesFavoritos();
-        obterDadosGraficoPontuacoes();
-    }
-
-    function obterDadosGraficoTitulosRegiao() {
-        fetch(`/medidas/TitulosRegiao`, { cache: 'no-store' }).then(function (response) {
-            if (response.ok) {
-                response.json().then(function (resposta) {
-                    console.log(`Dados recebidos: ${JSON.stringify(resposta)}`);
-                    resposta.reverse();
-
-                    plotarGraficoTitulosRegiao(resposta);
-
-                });
-            } else {
-                console.error('Nenhum dado encontrado ou erro na API');
-            }
-        })
-            .catch(function (error) {
-                console.error(`Erro na obtenção dos dados p/ gráfico: ${error.message}`);
-            });
-    }
-
-    function obterDadosGraficoTitulosTime() {
-        fetch(`/medidas/TitulosTime`, { cache: 'no-store' }).then(function (response) {
-            if (response.ok) {
-                response.json().then(function (resposta) {
-                    console.log(`Dados recebidos: ${JSON.stringify(resposta)}`);
-                    resposta.reverse();
-
-                    plotarGraficoTitulosTime(resposta);
-
-                });
-            } else {
-                console.error('Nenhum dado encontrado ou erro na API');
-            }
-        })
-            .catch(function (error) {
-                console.error(`Erro na obtenção dos dados p/ gráfico: ${error.message}`);
-            });
-    }
-
-    function obterDadosGraficoTimesFavoritos() {
-        fetch(`/medidas/TimesFavoritos`, { cache: 'no-store' }).then(function (response) {
-            if (response.ok) {
-                response.json().then(function (resposta) {
-                    console.log(`Dados recebidos: ${JSON.stringify(resposta)}`);
-                    resposta.reverse();
-
-                    plotarGraficoTimesFavoritos(resposta);
-
-                });
-            } else {
-                console.error('Nenhum dado encontrado ou erro na API');
-            }
-        })
-            .catch(function (error) {
-                console.error(`Erro na obtenção dos dados p/ gráfico: ${error.message}`);
-            });
-    }
-
-    function obterDadosGraficoPontuacoes() {
-        fetch(`/medidas/Pontuacoes`, { cache: 'no-store' }).then(function (response) {
-            if (response.ok) {
-                response.json().then(function (resposta) {
-                    console.log(`Dados recebidos: ${JSON.stringify(resposta)}`);
-                    resposta.reverse();
-
-                    plotarGraficoPontuacoes(resposta);
-
-                });
-            } else {
-                console.error('Nenhum dado encontrado ou erro na API');
-            }
-        })
-            .catch(function (error) {
-                console.error(`Erro na obtenção dos dados p/ gráfico: ${error.message}`);
-            });
-    }
-
-    function plotarGraficoTitulosRegiao(resposta) {
-
-        console.log('iniciando plotagem do gráfico...');
-
-        let labelsreg = [];
-
-        const datareg = {
-        labels: labelsreg,
-        datasets: [
-            {
-                label: "Títulos Nacionais",
-                data: [],
-                backgroundColor: '#24737d',
-            },
-            {
-                label: "Títulos Internacionais",
-                data: [],
-                backgroundColor: '#ab8115',
-            }
-        ]
-    };
-
-console.log('----------------------------------------------')
-        console.log('Estes dados foram recebidos pela funcao "obterDadosGrafico" e passados para "plotarGrafico":')
-        console.log(resposta)
-
-// Inserindo valores recebidos em estrutura para plotar o gráfico
-        for (i = 0; i < resposta.length; i++) {
-            var registro = resposta[i];
-            labelsreg.push(registro.regiao);
-            datareg.datasets[0].data.push(registro.nacionais);
-            datareg.datasets[1].data.push(registro.internacionais);
-        }
-
-        console.log('----------------------------------------------')
-        console.log('O gráfico será plotado com os respectivos valores:')
-        console.log('Labels:')
-        console.log(labelsreg)
-        console.log('Dados:')
-        console.log(datareg.datasets)
-        console.log('----------------------------------------------')
-
-    const configreg = {
-        type: 'bar',
-        data: datareg,
-        options: {
-            indexAxis: 'y',
-            responsive: true,
-            plugins: {
-                legend: {
-                    labels: {
-                        color: "white"
-                    }
-                }
-            },
-            scales: {
-                x: {
-                    stacked: true,
-                    grid: {
-                        color: 'rgba(255,255,255,0.1)'
-                    },
-                    ticks: {
-                        color: 'white'
-                    }
-                },
-                y: {
-                    stacked: true,
-                    grid: {
-                        color: 'rgba(255,255,255,0.1)'
-                    },
-                    ticks: {
-                        color: 'white'
-                    }
-                }
-            }
-        }
-    };
-    const regiao = new Chart(
-        document.getElementById('regiao'),
-        configreg
-    );
-    }
-
-    function plotarGraficoTitulosTime(resposta) {
-
-        console.log('iniciando plotagem do gráfico...');
-
-        let labelstime = [];
-
-        const datatime = {
-        labels: labelstime,
-        datasets: [
-            {
-                label: "Títulos Nacionais",
-                data: [],
-                backgroundColor: '#24737d',
-            },
-            {
-                label: "Títulos Internacionais",
-                data: [],
-                backgroundColor: '#ab8115',
-            }
-        ]
-    };
-
-console.log('----------------------------------------------')
-        console.log('Estes dados foram recebidos pela funcao "obterDadosGrafico" e passados para "plotarGrafico":')
-        console.log(resposta)
-
-// Inserindo valores recebidos em estrutura para plotar o gráfico
-        for (i = 0; i < resposta.length; i++) {
-            var registro = resposta[i];
-            labelstime.push(registro.nome);
-            datatime.datasets[0].data.push(registro.nacionais);
-            datatime.datasets[1].data.push(registro.internacionais);
-        }
-
-        console.log('----------------------------------------------')
-        console.log('O gráfico será plotado com os respectivos valores:')
-        console.log('Labels:')
-        console.log(labelstime)
-        console.log('Dados:')
-        console.log(datatime.datasets)
-        console.log('----------------------------------------------')
-
-    const configtime = {
-        type: 'bar',
-        data: datatime,
-        options: {
-            indexAxis: 'y',
-            responsive: true,
-            plugins: {
-                legend: {
-                    labels: {
-                        color: "white"
-                    }
-                }
-            },
-            scales: {
-                x: {
-                    stacked: true,
-                    grid: {
-                        color: 'rgba(255,255,255,0.1)'
-                    },
-                    ticks: {
-                        color: 'white'
-                    }
-                },
-                y: {
-                    stacked: true,
-                    grid: {
-                        color: 'rgba(255,255,255,0.1)'
-                    },
-                    ticks: {
-                        color: 'white'
-                    }
-                }
-            }
-        }
-    };
-    const time = new Chart(
-        document.getElementById('time'),
-        configtime
-    );
-    }
-
-    function plotarGraficoTimesFavoritos(resposta) {
-
-        console.log('iniciando plotagem do gráfico...');
-
-        let labelstime_fav = [];
-
-        const datatime_fav = {
-        labels: labelstime_fav,
-        datasets: [{
-            label: 'Quantidade de Fãs',
-            data: [],
-            backgroundColor: [
-                '#24737d',
-                '#ab8115',
-                '#95d0d6',
-                '#ffb800',
-                '#3d47ff'
-            ],
-            hoverOffset: 4,
-            borderWidth: 0.5,
-            borderColor: '#1c1916'
-        }]
-    };
-
-console.log('----------------------------------------------')
-        console.log('Estes dados foram recebidos pela funcao "obterDadosGrafico" e passados para "plotarGrafico":')
-        console.log(resposta)
-
-// Inserindo valores recebidos em estrutura para plotar o gráfico
-        for (i = 0; i < resposta.length; i++) {
-            var registro = resposta[i];
-            labelstime_fav.push(registro.nome);
-            datatime_fav.datasets[0].data.push(registro.total);
-        }
-
-        console.log('----------------------------------------------')
-        console.log('O gráfico será plotado com os respectivos valores:')
-        console.log('Labels:')
-        console.log(labelstime_fav)
-        console.log('Dados:')
-        console.log(datatime_fav.datasets)
-        console.log('----------------------------------------------')
-
-    const configtime_fav = {
-        type: 'pie',
-        data: datatime_fav,
-        options: {
-            responsive: true,
-            plugins: {
-                legend: {
-                    labels: {
-                        color: "white"
-                    }
-                }
-            },
-        }
-    };
-
-    const time_fav = new Chart(
-        document.getElementById('time_fav'),
-        configtime_fav
-    );
-    }
-
-function plotarGraficoPontuacoes(resposta) {
-
-        console.log('iniciando plotagem do gráfico...');
-
-        let labelsquiz = [];
-
-        const dataquiz = {
-        labels: labelsquiz,
-        datasets: [{
-            label: 'Quantidade de Invocadores',
-            data: [],
-            backgroundColor: '#ab8115'
-        }]
-    };
-
-console.log('----------------------------------------------')
-        console.log('Estes dados foram recebidos pela funcao "obterDadosGrafico" e passados para "plotarGrafico":')
-        console.log(resposta)
-
-// Inserindo valores recebidos em estrutura para plotar o gráfico
-        for (i = 0; i < resposta.length; i++) {
-            var registro = resposta[i];
-            labelsquiz.push(registro.faixa);
-            dataquiz.datasets[0].data.push(registro.total);
-        }
-
-        console.log('----------------------------------------------')
-        console.log('O gráfico será plotado com os respectivos valores:')
-        console.log('Labels:')
-        console.log(labelsquiz)
-        console.log('Dados:')
-        console.log(dataquiz.datasets)
-        console.log('----------------------------------------------')
-
-    const configquiz = {
-        type: 'bar',
-        data: dataquiz,
-        options: {
-            responsive: true,
-            plugins: {
-                legend: {
-                    labels: {
-                        color: "white"
-                    }
-                }
-            },
-            scales: {
-                x: {
-                    grid: {
-                        color: 'rgba(255,255,255,0.1)'
-                    },
-                    ticks: {
-                        color: 'white'
-                    }
-                },
-                y: {
-                    grid: {
-                        color: 'rgba(255,255,255,0.1)'
-                    },
-                    ticks: {
-                        color: 'white'
-                    }
-                }
-            }
-        }
-    };
-
-    const quiz = new Chart(
-        document.getElementById('quiz'),
-        configquiz
-    );
-    }
-
-
-</script>

@@ -1,85 +1,123 @@
-body{
-    background-color: #1c1916;
+main {
+  min-height: calc(100svh - var(--bar));
+  display: grid;
+  background:
+    radial-gradient(ellipse at center, #020d18 25%, #02121eed 56%, #00132444),
+    var(--forest) center/cover;
 }
-#titulo{
-    color:#ab8115;
-    font-weight: 700;
-    font-size: xx-large;
-    border-bottom: 2px solid white;
-    width: 100%;
-    text-align: center;
+#jogo,
+#resultado {
+  align-self: center;
+  text-align: center;
+  padding: clamp(40px, 4vw, 80px) var(--pad);
+  width: min(100%, 1240px);
+  margin: auto;
 }
-.conteudo{
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    height: 80vh;
-    justify-content: space-between;
+#jogo h1,
+#resultado h1 {
+  font-size: clamp(2rem, 3.8vw, 4rem);
+  text-transform: uppercase;
+  text-wrap: balance;
 }
-.cont_pergunta{
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    color: white;
-    justify-content: space-evenly;
-    height: 30vh;
+#etapa {
+  font: 500 1.35rem var(--display);
 }
-#titulo_pergunta{
- font-weight: 700;   
- font-size: xx-large;
+#pergunta {
+  font-size: clamp(1.45rem, 2.75vw, 3rem);
+  max-width: 42ch;
+  margin: var(--gap) auto 32px;
+  text-wrap: balance;
 }
-#pergunta{
-    font-weight: 500;
-    font-size: x-large;
+.respostas {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
 }
-.op{
-    width: 25vw;
-    background-color: #ab8115;
-    border: 3px solid #ab8115;
-    text-align: center;
-    border-radius: 15px;
-    font-weight: 500;
-    font-size: larger;
-    cursor: pointer;
+.respostas button {
+  padding: 18px 36px;
+  font-size: clamp(1.2rem, 2vw, 2rem);
+  border: 2px solid var(--gold);
+  border-radius: 10px 2px;
+  position: relative;
+  background: #020e18cc;
 }
-.op:hover{
-    transform: scale(1.05);
+.respostas button:hover:not(:disabled),
+.respostas [aria-pressed="true"] {
+  border-color: var(--cyan);
+  background: #00383d;
 }
-.opcoes{
-    display: flex;
-    flex-direction: column;
-    gap: 1vh;
+.respostas [aria-pressed="true"]:after,
+.respostas .certa:after {
+  content: "✓";
+  color: var(--cyan);
+  position: absolute;
+  right: 12px;
 }
-#confirmar_but{
-    background-image: url(../assets/img/confirmar_but.png);
-    background-size: cover;
-    height: 50px;
-    width: 192px;
-    cursor: pointer;
+.respostas .certa {
+  border-color: #6df9ab;
+  background: #063126;
 }
-#confirmar_but:hover{
-    transform: scale(1.05);
+.respostas .errada {
+  border-color: var(--error);
+  background: #421a21;
 }
-.conteudo_respondido{
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    height: 80vh;
-    justify-content: center;
+.respostas .errada:after {
+  content: "×";
+  color: var(--error);
 }
-#txt_pontuacao{
-    font-weight: 700;   
- font-size: xx-large;
- color: #24737d;
+#feedback {
+  min-height: 2.5em;
+  padding: 6px 0;
 }
-#cont_deslogado{
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    height: 93vh;
+#resultado img {
+  width: clamp(155px, 23vw, 270px);
+  filter: drop-shadow(0 0 26px #0ebed477);
 }
-#msg_login{
-    font-weight: 700;
-    font-size: xx-large;
-    color: white;
+.placar {
+  border: 3px double var(--gold);
+  border-radius: 18px 3px;
+  background: #01101cde;
+  padding: 12px;
+  margin: 16px auto;
+  width: min(370px, 100%);
+  font: 700 1.65rem var(--display);
+}
+#pontos {
+  display: block;
+  font-size: 3rem;
+  color: var(--gold);
+}
+@media (max-width: 680px) {
+  .respostas {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+  .respostas button {
+    padding: 12px 32px;
+  }
+  #jogo {
+    padding-block: 36px;
+  }
+  #jogo h1 {
+    text-transform: none;
+  }
+}
+#jogo .acao {
+  width: min(100%, 420px);
+  height: clamp(62px, 7vw, 92px);
+  font-size: clamp(1.45rem, 2.4vw, 2.4rem);
+}
+#jogo {
+  position: relative;
+}
+#pergunta:focus,
+#resultado h1:focus {
+  outline: none;
+}
+@media (min-width: 850px) {
+  main:has(#jogo:not([hidden])) {
+    outline: 1px solid var(--gold);
+    outline-offset: -14px;
+    border-radius: 56px;
+  }
 }
