@@ -1,342 +1,132 @@
-<!DOCTYPE html>
-<html lang="en">
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Cadastro | League of Legends</title>
+    <link rel="icon" type="image/svg+xml" href="assets/icon/hextech.svg" />
+    <link rel="stylesheet" href="css/design-system.css" />
+    <link rel="stylesheet" href="css/cadastro.css" />
 
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="css/navbar.css">
-    <link rel="stylesheet" href="css/selecionado.css">
-    <link rel="stylesheet" href="css/cadastro.css">
-    <title>Document</title>
-</head>
-
-<body onload="listar()">
-    <div class="header">
-        <div class="navbar">
-            <a href="index.html">
-                <div id="but_inicio"></div>
-            </a>
-            <div class="op_nav">
-                <a href="quiz.html" class="op_nav_txt">Quiz</a>
-            </div>
-            <div class="op_nav selecionado">
-                <div id="img_sel"></div>
-                <a href="cadastro.html" class="op_nav_txt">Cadastro</a>
-            </div>
-            <div class="op_nav">
-                <a href="login.html" class="op_nav_txt">Login</a>
-            </div>
-            <div class="op_nav">
-                <a href="dashboard.html" class="op_nav_txt">Dashboard</a>
-            </div>
-            <div class="perfil">
-                <img id="icon_perfil" src="assets/img/icon_vazio.jpg">
-                <div class="info_perfil">
-                    <span class="perfil_txt" id="invocador_nick">Invocador</span>
-                </div>
-            </div>
+    <script defer src="js/interface.js"></script>
+    <script defer src="js/cadastro.js"></script>
+  </head>
+  <body data-page="cadastro">
+    <header></header>
+    <main id="principal">
+      <h1 class="sr">Cadastro</h1>
+      <div class="painel">
+        <div class="opcoes">
+          <button aria-controls="time" aria-pressed="false">
+            Cadastrar Time</button
+          ><button aria-controls="invocador" aria-pressed="true">
+            Cadastrar Invocador
+          </button>
         </div>
-    </div>
-    <hr>
-    <div class="conteudo">
-
-        <div id="opcoes">
-            <div class="card">
-                <button onclick="cadastrarTime()" class="op_cadastro">Cadastrar Time</button>
-                <button onclick="cadastrarInvocador()" class="op_cadastro">Cadastrar Invocador</button>
+        <form id="time" hidden novalidate>
+          <div class="campo">
+            <label for="nome_input">Nome</label
+            ><input
+              required
+              id="nome_input"
+              autocomplete="off"
+              type="text"
+              placeholder="Nome do seu time"
+            />
+          </div>
+          <div class="campo">
+            <label for="regiao_input">Região</label
+            ><select required id="regiao_input">
+              <option value="" disabled selected>Selecione uma região</option>
+              <option value="cblol">CBLOL</option>
+              <option value="lcs">LCS</option>
+              <option value="lec">LEC</option>
+              <option value="lck">LCK</option>
+              <option value="lpl">LPL</option>
+            </select>
+          </div>
+          <div class="campo">
+            <label for="titulosNacionais_input">Títulos Nacionais</label
+            ><input
+              required
+              id="titulosNacionais_input"
+              autocomplete="off"
+              type="number"
+              placeholder="Ex.: 3"
+            />
+          </div>
+          <div class="campo">
+            <label for="titulosInternacionais_input"
+              >Títulos Internacionais</label
+            ><input
+              required
+              id="titulosInternacionais_input"
+              autocomplete="off"
+              type="number"
+              placeholder="Ex.: 1"
+            />
+          </div>
+          <button class="acao">Cadastrar</button>
+        </form>
+        <form id="invocador" novalidate>
+          <div class="campo">
+            <label for="nick_input">Nick</label
+            ><input
+              required
+              id="nick_input"
+              autocomplete="nickname"
+              type="text"
+              placeholder="Seu nick no jogo"
+            />
+          </div>
+          <div class="campo">
+            <label for="time_input">Time Favorito</label
+            ><select required id="time_input">
+              <option value="" disabled selected>Selecione um time</option>
+            </select>
+          </div>
+          <p id="lista" class="aviso" role="status"></p>
+          <div class="campo">
+            <label for="email_input">Email</label
+            ><input
+              required
+              id="email_input"
+              autocomplete="email"
+              type="text"
+              placeholder="Seu email"
+              inputmode="email"
+              aria-describedby="txt_email"
+            />
+          </div>
+          <p id="txt_email" class="aviso" aria-live="polite"></p>
+          <div class="campo">
+            <label for="senha_input">Senha</label>
+            <div class="senha">
+              <input
+                required
+                id="senha_input"
+                autocomplete="new-password"
+                type="password"
+                placeholder="Sua senha"
+                aria-describedby="txt_senha"
+              /><button
+                class="mostrar"
+                type="button"
+                aria-label="Mostrar senha"
+                aria-pressed="false"
+              >
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M2 12Q12 -3 22 12Q12 27 2 12Z" />
+                  <circle cx="12" cy="12" r="3" />
+                </svg>
+              </button>
             </div>
-        </div>
-
-        <div style="display: none;" id="cadastro_time">
-            <span class="titulo">Cadastro Time</span>
-            <div class="card_cadastro">
-                <div class="area_ipt">
-                    <span class="titulo_ipt">Nome</span>
-                    <input type="text" class="input" id="nome_input">
-                </div>
-                <div class="area_ipt">
-                    <span class="titulo_ipt">Região</span>
-                    <select id="regiao_input" class="input">
-                        <option value="" disabled>Selecione a região</option>
-                        <option value="cblol">CBLOL</option>
-                        <option value="lcs">LCS</option>
-                        <option value="lec">LEC</option>
-                        <option value="lck">LCK</option>
-                        <option value="lpl">LPL</option>
-                    </select>
-                </div>
-                <div class="area_ipt">
-                    <span class="titulo_ipt">Titulos Nacionais</span>
-                    <input type="number" class="input" id="titulosNacionais_input">
-                </div>
-                <div class="area_ipt">
-                    <span class="titulo_ipt">Titulos Internacionais</span>
-                    <input type="number" class="input" id="titulosInternacionais_input">
-                </div>
-                <div class="but_cadastrar" onclick="cadastrarT()"></div>
-            </div>
-        </div>
-
-        <div id="cadastro_invocador" style="display: none;">
-            <span class="titulo">Cadastro Invocador</span>
-            <div class="card_cadastro">
-                <div class="area_ipt">
-                    <span class="titulo_ipt">Nick</span>
-                    <input type="text" class="input" id="nick_input">
-                </div>
-                <div class="area_ipt">
-                    <span class="titulo_ipt">Time Favorito</span>
-                    <select id="time_input" class="input">
-                    </select>
-                </div>
-                <div class="area_ipt">
-                    <span class="titulo_ipt">Email</span>
-                    <input type="text" class="input" id="email_input" oninput="validarEmail()">
-                    <span id="txt_email"></span>
-                </div>
-                <div class="area_ipt">
-                    <span class="titulo_ipt">Senha</span>
-                    <input type="password" class="input" id="senha_input" oninput="validarSenha()">
-                    <span id="txt_senha"></span>
-                </div>
-                <div class="but_cadastrar" id="but_cadastrar" onclick="cadastrarI()"></div>
-            </div>
-        </div>
-
-    </div>
-</body>
-
+          </div>
+          <p id="txt_senha" class="aviso" aria-live="polite"></p>
+          <button class="acao">Cadastrar</button>
+        </form>
+        <p class="aviso" role="status" id="retorno"></p>
+      </div>
+    </main>
+  </body>
 </html>
-<script>
-   if(sessionStorage.NICK_USUARIO != undefined){
-        invocador_nick.innerHTML = sessionStorage.NICK_USUARIO;
-        icon_perfil.src = "assets/img/suco-pera.webp"
-    }
-  let listaTimesCadastrados = [];
-
-  let verifemail = false;
-
-    function validarEmail(){
-      let email = email_input.value;
-
-        if(email.includes('@') && email.includes('.')){
-           txt_email.innerHTML = ``;
-           verifemail = true;
-        }else if(email.includes('.')){
-             txt_email.innerHTML = `Deve conter @`;
-             verifemail = false;
-        }else if(email.includes('@')){
-            txt_email.innerHTML = `Deve conter .`;
-             verifemail = false;
-        }else{
-            txt_email.innerHTML = `Deve conter @<br>
-                                    Deve conter .`;
-             verifemail = false;
-        }
-    }
-
-    let caracteres = ['!','@','#','$','%','&','*','(',')','_','-','+','=','{','}','[',']','/','|','.',',',';',':','<','>','?']
-    let verifsenha = false;
-
-    function validarSenha(){
-        let senha = senha_input.value;
-        let tamanho = senha.length;
-        let msg_tam = '';
-        let msg_carac = '';
-        let msg_mai = '';
-        let msg_min = '';
-        let tam = false;
-        let carac = false;
-        let mai = false;
-        let min = false;
-
-        if(tamanho < 8){
-            msg_tam = `A senha deve conter ao menos 8 caracteres<br>`
-            tam = false;
-        }else{
-            tam = true;
-        }
-        if(validarCaractere()){
-            msg_carac = `A senha deve conter ao menos 1 caractere especial<br>`
-            carac = false;
-        }else{
-            carac = true;
-        }
-        if(senha.toUpperCase() == senha){
-            msg_min = `A senha deve conter ao menos 1 letra minúscula<br>`
-            min = false;
-        }else{
-            min = true;
-        }
-        if(senha.toLowerCase() == senha){
-            msg_mai = `A senha deve conter ao menos 1 letra maiúscula<br>`
-            mai = false;
-        }else{
-            mai = true;
-        }
-
-        if(tam && carac && min && mai){
-          verifsenha = true;
-        }
-        txt_senha.innerHTML = msg_tam+msg_carac+msg_mai+msg_min;
-    }
-    function validarCaractere(){
-        let senha = senha_input.value;
-        for(let cont = 0;cont < caracteres.length;cont++){
-            if(senha.includes(caracteres[cont])){
-                return false;
-            }
-        }
-        return true;
-    }
-
-    function cadastrarTime() {
-        opcoes.style.display = 'none';
-        cadastro_time.style.display = 'flex';
-    }
-
-    function cadastrarInvocador() {
-        opcoes.style.display = 'none';
-        cadastro_invocador.style.display = 'flex';
-    }
-
-     function cadastrarI() {
-    // aguardar();
-    but_cadastrar.disabled = true;
-    //Recupere o valor da nova input pelo nome do id
-    // Agora vá para o método fetch logo abaixo
-    var nickVar = nick_input.value;
-    var emailVar = email_input.value;
-    var senhaVar = senha_input.value;
-    var timeVar = time_input.value;
-    var idTimeVincular
-
-    // Verificando se há algum campo em branco
-    if (
-      nickVar == "" ||
-      emailVar == "" ||
-      senhaVar == ""  ||
-      timeVar == "" ||
-      verifemail == false ||
-      verifsenha == false
-    ) {
-      alert('Preencha todos os campos corretamente')
-      return false;
-    }
-    // Verificando se o código de ativação é de alguma empresa cadastrada
-    let verifTime = false;
-    for (let i = 0; i < listaTimesCadastrados.length; i++) {
-      if (listaTimesCadastrados[i].nome == timeVar) {
-        idTimeVincular = listaTimesCadastrados[i].idTime
-        console.log("Código de ativação válido.");
-        verifTime = true;
-        break;
-      }
-    }
-    if(!verifTime){
-      alert('Time Inválido')
-      but_cadastrar.disabled = false;
-    }else{
-    // Enviando o valor da nova input
-    fetch("/usuarios/cadastrar", {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify({
-        // crie um atributo que recebe o valor recuperado aqui
-        // Agora vá para o arquivo routes/usuario.js
-        nickServer: nickVar,
-        emailServer: emailVar,
-        senhaServer: senhaVar,
-        idTimeVincularServer: idTimeVincular
-      }),
-    })
-      .then(function (resposta) {
-        console.log("resposta: ", resposta);
-        if (resposta.ok) {
-          alert('Cadastrado com Sucesso')
-          setTimeout(() => {
-            window.location = "login.html";
-          }, "500");
-        } else {
-          throw "Houve um erro ao tentar realizar o cadastro!";
-        }
-      })
-      .catch(function (resposta) {
-        console.log(`#ERRO: ${resposta}`);
-      });
-    }
-    return false;
-  }
-  // Listando empresas cadastradas 
-  function listar() {
-    fetch("/time/listar", {
-      method: "GET",
-    })
-      .then(function (resposta) {
-        resposta.json().then(function (time){
-            for(let i = 0; i < time.length; i++){
-                listaTimesCadastrados.push(time[i]);
-                time_input.innerHTML += `<option>${time[i].nome}</option>`
-              console.log(time[i].nome)
-            }
-        })
-      })
-      .catch(function (resposta) {
-        console.log(`#ERRO: ${resposta}`);
-      });
-  }
-  function cadastrarT() {
- but_cadastrar.disabled = true;
-    // Agora vá para o método fetch logo abaixo
-    var nomeVar = nome_input.value;
-    var regiaoVar = regiao_input.value;
-    var titulosNacionaisVar = titulosNacionais_input.value;
-    var titulosInternacionaisVar = titulosInternacionais_input.value;
-
-    // Verificando se há algum campo em branco
-    if (
-      nomeVar == "" ||
-      regiaoVar == "" ||
-      titulosNacionaisVar == "" ||
-      titulosInternacionaisVar == ""
-    ) {
-      alert('Preencha todos os campos')
-      return false;
-    }
-    
-    // Enviando o valor da nova input
-    fetch("/time/cadastrar", {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify({
-        // crie um atributo que recebe o valor recuperado aqui
-        // Agora vá para o arquivo routes/usuario.js
-        nomeServer: nomeVar,
-        regiaoServer: regiaoVar,
-        titulosNacionaisServer: titulosNacionaisVar,
-        titulosInternacionaisServer: titulosInternacionaisVar
-      }),
-    })
-      .then(function (resposta) {
-        console.log("resposta: ", resposta);
-
-        if (resposta.ok) {
-          alert('Cadastrado com Sucesso');
-          setTimeout(() => {
-            window.location = "cadastro.html";
-          }, "500");
-        } else {
-          throw "Houve um erro ao tentar realizar o cadastro!";
-        }
-      })
-      .catch(function (resposta) {
-        console.log(`#ERRO: ${resposta}`);
-      });
-
-    return false;
-  }
-</script>

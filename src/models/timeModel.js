@@ -19,8 +19,6 @@ function listar() {
   return database.executar(instrucaoSql);
 }
 
-
-
 module.exports = {
     cadastrar,listar
 };

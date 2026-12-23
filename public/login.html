@@ -1,88 +1,76 @@
-<!DOCTYPE html>
-<html lang="en">
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Login | League of Legends</title>
+    <link rel="icon" type="image/svg+xml" href="assets/icon/hextech.svg" />
+    <link rel="stylesheet" href="css/design-system.css" />
+    <link rel="stylesheet" href="css/login.css" />
 
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="css/login.css">
-    <title>Document</title>
-</head>
-
-<body>
-    <video autoplay muted loop playsinline id="bg-video">
-        <source src="../assets/img/animated-poppy.webm" type="video/webm">
-    </video>
-    <div class="painel">
-        <a href="index.html">
-            <div id="but_inicio"></div>
-        </a>
-        <div id="logo_lol"></div>
-        <div id="area_input">
-            <input type="text" class="input" placeholder="Email" id="email_input">
-            <input type="password" class="input" placeholder="Senha" id="senha_input">
-        </div>
-            <div id="but_login" onclick="entrar()">
-                <div id="img_login"></div>
+    <script defer src="js/interface.js"></script>
+    <script defer src="js/login.js"></script>
+  </head>
+  <body data-page="login">
+    <main id="principal">
+      <div class="video">
+        <video
+          muted
+          playsinline
+          loop
+          id="bg-video"
+          src="assets/img/animated-poppy.webm"
+          aria-hidden="true"
+        ></video
+        ><button id="pausa" aria-label="Pausar vídeo">Ⅱ</button>
+      </div>
+      <div class="acesso">
+        <form novalidate>
+          <h1>
+            <a href="index.html"
+              ><img
+                src="assets/img/logo-lol.png"
+                alt="League of Legends — voltar ao início"
+            /></a>
+          </h1>
+          <div class="campo">
+            <label for="email_input">Email</label
+            ><input
+              required
+              id="email_input"
+              autocomplete="username"
+              type="text"
+              placeholder="Seu email"
+              inputmode="email"
+            />
+          </div>
+          <div class="campo">
+            <label for="senha_input">Senha</label>
+            <div class="senha">
+              <input
+                required
+                id="senha_input"
+                autocomplete="current-password"
+                type="password"
+                placeholder="Sua senha"
+              /><button
+                class="mostrar"
+                type="button"
+                aria-label="Mostrar senha"
+                aria-pressed="false"
+              >
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M2 12Q12 -3 22 12Q12 27 2 12Z" />
+                  <circle cx="12" cy="12" r="3" />
+                </svg>
+              </button>
             </div>
-            <div id="cadastro">
-                <span>Não possui cadastro?</span>
-                <a href="cadastro.html" id="but_cadastrar">Cadastrar</a>
-            </div>
-    </div>
-</body>
-
+          </div>
+          <p role="status" class="aviso"></p>
+          <button class="acao">Entrar</button>
+          <p>Não possui cadastro? <a href="cadastro.html">Cadastrar</a></p>
+        </form>
+      </div>
+    </main>
+  </body>
 </html>
-<script>
-    function entrar() {
-        var emailVar = email_input.value;
-        var senhaVar = senha_input.value;
-
-        if (emailVar == "" || senhaVar == "") {
-            return false;
-        }
-        console.log("FORM LOGIN: ", emailVar);
-        console.log("FORM SENHA: ", senhaVar);
-
-        fetch("/usuarios/autenticar", {
-            method: "POST",
-            headers: {
-                "Content-Type": "application/json"
-            },
-            body: JSON.stringify({
-                emailServer: emailVar,
-                senhaServer: senhaVar
-            })
-        }).then(function (resposta) {
-            console.log("ESTOU NO THEN DO entrar()!")
-
-            if (resposta.ok) {
-                console.log(resposta);
-                
-                resposta.json().then(json => {
-                    console.log(json);
-                    console.log(JSON.stringify(json));
-                    sessionStorage.EMAIL_USUARIO = json.email;
-                    sessionStorage.NICK_USUARIO = json.nick;
-                    sessionStorage.ID_USUARIO = json.id;
-                    alert('Login realizado com Sucesso');
-                    setTimeout(() => {
-            window.location = "index.html";
-          }, "500");
-                });
-                
-            } else {
-
-                alert("Email e/ou senha incorretos");
-
-                resposta.text().then(texto => {
-                    console.error(texto);
-                });
-            }
-
-        }).catch(function (erro) {
-            console.log(erro);
-        })
-
-        return false;
-    }
-</script>

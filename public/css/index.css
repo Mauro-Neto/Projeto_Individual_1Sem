@@ -1,155 +1,245 @@
-body{
-    background-color: #1c1916;
+section {
+  position: relative;
+  padding: clamp(36px, 4vw, 80px) var(--pad);
+  border-bottom: 1px solid var(--gold);
 }
-.sobre{
-    background-image: url(../assets/img/banner3.png);
-    background-size: cover;
-    height: 93vh;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: start;
-    border-bottom: 3px solid white;
+section:after {
+  content: "";
+  position: absolute;
+  bottom: -7px;
+  left: 50%;
+  background: var(--ink);
+  border: 2px solid var(--gold);
+  transform: rotate(45deg);
+  width: 10px;
+  height: 10px;
+  z-index: 1;
 }
-.relevancia{
-    background-image: url(../assets/img/relevancia.png);
-    background-size: cover;
-    height: 100vh;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: start;
-    border-bottom: 3px solid white;
+section:last-child:after {
+  display: none;
 }
-.conteudo{
+:is(h1, h2):after {
+  content: "";
+  display: block;
+  width: 3.3em;
+  height: 2px;
+  margin: 16px 0 24px;
+  background: linear-gradient(90deg, var(--gold), #eebb6699);
+}
+p {
+  font-size: clamp(1rem, 1.36vw, 1.4rem);
+  line-height: 1.48;
+  text-wrap: pretty;
+}
+p + p {
+  margin-top: 0.8em;
+}
+.hero {
+  display: flex;
+  align-items: center;
+  min-height: 38vw;
+  background:
+    linear-gradient(90deg, #010a10 2%, #010a10ec 29%, transparent 62%),
+    url("../assets/img/vale.webp") right center/cover;
+}
+.hero > div {
+  width: 39%;
+}
+.historia {
+  display: grid;
+  grid-template-columns: 1fr 0.88fr;
+  align-items: center;
+  gap: 6%;
+  padding-inline: 0 var(--pad);
+  min-height: 32vw;
+}
+.historia img {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 52%;
+  height: 100%;
+  object-fit: cover;
+  mask-image: linear-gradient(90deg, black 72%, transparent);
+}
+.historia div {
+  grid-column: 2;
+}
+.competitivo {
+  padding-inline: var(--pad) 0;
+}
+.competitivo div {
+  grid-column: 1;
+}
+.competitivo img {
+  left: auto;
+  right: 0;
+  mask-image: linear-gradient(270deg, black 72%, transparent);
+  object-position: 50% 24%;
+  width: 44%;
+  mask-image: linear-gradient(90deg, transparent, black 25% 78%, #0009);
+}
+.ligas {
+  background:
+    linear-gradient(#02101d88, #020c15f5),
+    var(--forest) center/cover;
+}
+.lista {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  row-gap: 16px;
+}
+details {
+  display: contents;
+}
+summary {
+  list-style: none;
+  text-align: center;
+  font-size: clamp(1.2rem, 2vw, 2.1rem);
+  grid-row: 1;
+  position: relative;
+  padding: 12px 0;
+}
+summary::-webkit-details-marker {
+  display: none;
+}
+details + details summary {
+  border-left: 1px solid var(--line);
+}
+summary span {
+  display: flex;
+  justify-content: center;
+  height: clamp(54px, 6.8vw, 105px);
+  margin: 0 auto 14px;
+  overflow: hidden;
+}
+summary img {
+  max-width: 95%;
+  height: 100%;
+  object-fit: contain;
+  filter: brightness(0) invert(1);
+}
+.lcs img {
+  height: 155%;
+}
+.lpl img {
+  height: 208%;
+  max-width: none;
+}
+summary:after {
+  display: block;
+  content: "";
+  width: 12px;
+  height: 12px;
+  border: solid var(--gold);
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+  margin: 12px auto;
+}
+details[open] summary {
+  box-shadow: inset 0 -3px var(--cyan);
+}
+details[open] summary:after {
+  transform: rotate(225deg);
+  border-color: var(--cyan);
+}
+details::details-content {
+  grid-column: 1/-1;
+}
+details:not([open])::details-content {
+  display: none;
+}
+.cblol img {
+  height: 146%;
+}
+.lec img {
+  height: 134%;
+}
+.lck img {
+  height: 153%;
+}
+summary span img {
+  max-width: none;
+}
+@media (max-width: 760px) {
+  summary span img {
+    max-width: 88px;
+    object-fit: contain;
+    object-position: top;
+  }
+}
+@media (max-width: 760px) {
+  .hero,
+  .historia {
+    display: block;
+    padding: var(--pad);
+  }
+  .hero {
+    background:
+      linear-gradient(transparent 26vw, var(--ink) 65vw),
+      url("../assets/img/vale.webp") 80% top/auto 65vw no-repeat;
+    padding-top: 52vw;
+  }
+  .hero > div {
     width: 100%;
+  }
+  .historia img {
+    position: static;
+    width: 100%;
+    height: 52vw;
+    mask-image: linear-gradient(black 70%, transparent);
+    margin-bottom: 12px;
+  }
+  .competitivo img {
+    width: 100%;
+    margin: 14px 0 0;
+    mask-image: linear-gradient(transparent, black 20% 80%, transparent);
+  }
+  .lista {
+    display: block;
+  }
+  details {
+    display: block;
+    border-bottom: 1px solid var(--line);
+  }
+  details + details summary {
+    border: 0;
+  }
+  summary {
     display: flex;
-    flex-direction: row;
-    justify-content: space-around;
     align-items: center;
-    height: 100%;
+    gap: 18px;
+  }
+  summary span {
+    width: 88px;
+    margin: 0;
+    height: 42px;
+  }
+  summary:after {
+    margin: 0 12px 0 auto;
+  }
 }
-.img_conteudo{
-    background-size: cover;
-    background-position: center;
-    border-radius: 15px;
-    border-style: solid;
-    border-width: 5px;
-    border-color: #ab8115;
+details .painel {
+  display: flex;
+  align-items: center;
+  gap: var(--gap);
+  box-shadow: inset 0 -7px 24px #03cabb20;
 }
-#img_gameplay{
-    background-image: url(../assets/img/lol-gameplay.png);
-    height: 60vh;
-    width: 50vw;
+details strong {
+  font-size: 1.7rem;
+  padding-right: var(--gap);
+  border-right: 1px solid var(--gold);
 }
-#img_comp{
-    background-image: url(../assets/img/lol-comp.png);
-    height: 70vh;
-    width: 40vw;
+@media (max-width: 760px) {
+  details strong {
+    display: none;
+  }
 }
-#img_relevancia{
-    background-image: url(../assets/img/lol-relevancia.png);
-    height: 75vh;
-    width: 42vw;
-}
-.competitivo{
-    background-image: url(../assets/img/competitivo.png);
-    background-size: cover;
-    height: 100vh;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: start;
-    border-bottom: 3px solid white;
-}
-.titulo{
-    color: white;
-    font-size: 5vw;
-    font-weight: 700;
-}
-.conteudo_texto{
-    width: 40vw;
-    text-align: center;
-    color: white;
-    font-size: xx-large;
-     font-weight: 500;
-}
-#texto_comp{
-    width: 50vw;
-}
-.texto_relevancia{
-    width: 35vw;
-}
-.ligas{
-    background-image: url(../assets/img/floresta.png);
-    background-size: cover;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-}
-.liga{
-    height: 39vh;
-    width: 20vw;
-    background-color: whitesmoke;
-    border-radius: 15px;
-    border-style: solid;
-    border-width: 5px;
-    border-color: #ab8115;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-}
-.liga:active{
-    transform: scale(1.05);
-}
-.op_liga{
-    display: flex;
-    flex-direction: row;
-    justify-content: center;
-    gap: 3vw;
-    margin-top: 4vh;
-}
-#cblol{
-    background-image: url(../assets/img/cblol.png);
-    background-size: cover;
-    height: 170px;
-    width: 230px;
-    margin-bottom: 5vh;
-    margin-left: 1vw;
-}
-#lcs{
-    background-image: url(../assets/img/lcs.webp);
-    background-size: cover;
-    height: 246px;
-    width: 132px;
-    margin-left: 2vw;
-}
-#lec{
-    background-image: url(../assets/img/lec.png);
-    background-size: cover;
-    height: 250px;
-    width: 210px;
-    margin-right: 1vw;
-}
-#lck{
-    background-image: url(../assets/img/lck.svg);
-    background-size: cover;
-    height: 160px;
-    width: 220px;
-    margin-left: 1vw;
-}
-#lpl{
-    background-image: url(../assets/img/lpl.png);
-    background-size: cover;
-    height: 130px;
-    width: 220px;
-    margin-left: 1vw;
-}
-.cont_liga{
-    color: #24737d;
-    text-align: center;
-    font-size:larger;
-    font-weight: bolder;
-    font-weight: 400;
-    margin: 10px;
+@supports not selector(details::details-content) {
+  .lista,
+  details {
+    display: block;
+  }
+  details + details summary {
+    border-left: none;
+  }
 }
